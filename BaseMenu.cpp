@@ -60,9 +60,9 @@ const char	*uiSounds[] = {
 // a1ba: made uiColorHelp brighter so it's easier to read
 unsigned int uiColorHelp        = 0xFFA0A0A0; // 160, 160, 160, 255 // hint letters color
 unsigned int uiPromptBgColor    = 0xFF383838; // 56,  56,  56,  255 // dialog background color
-unsigned int uiPromptTextColor  = 0xFFF0B418; // 240, 180, 24,  255 // dialog or button letters color
-unsigned int uiPromptFocusColor = 0xFFFFFF00; // 255, 255,  0,  255 // dialog or button focus letters color
-unsigned int uiInputTextColor   = 0xFFF0B418; // 240, 180, 24,  255
+unsigned int uiPromptTextColor  = 0xFFD22F37; // 210, 47, 55, 255 // dialog or button letters color
+unsigned int uiPromptFocusColor = 0xFFE22F37; // 226, 47, 55, 255 // dialog or button focus letters color
+unsigned int uiInputTextColor   = 0xFFD22F37; // 210, 47, 55, 255
 unsigned int uiInputBgColor     = 0x80383838; // 56,  56,  56,  128 // field, scrollist, checkbox background color
 unsigned int uiInputFgColor     = 0xFF555555; // 85,  85,  85,  255 // field, scrollist, checkbox foreground color
 unsigned int uiColorWhite       = 0xFFFFFFFF; // 255, 255, 255, 255 // useful for bitmaps
