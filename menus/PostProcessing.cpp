@@ -30,8 +30,6 @@ private:
 	CMenuCheckBox sunshafts;
 	CMenuCheckBox filmGrain;
 	CMenuCheckBox screenBlur;
-	CMenuCheckBox temporalFeedback;
-	CMenuCheckBox combinePostFX;
 };
 
 void CMenuPostProcessing::SetGLControlsActive( bool active )
@@ -48,10 +46,6 @@ void CMenuPostProcessing::SetGLControlsActive( bool active )
 	filmGrain.SetInactive( !active );
 	screenBlur.SetGrayed( !active );
 	screenBlur.SetInactive( !active );
-	temporalFeedback.SetGrayed( !active );
-	temporalFeedback.SetInactive( !active );
-	combinePostFX.SetGrayed( !active );
-	combinePostFX.SetInactive( !active );
 }
 
 void CMenuPostProcessing::SaveAndPopMenu()
@@ -62,8 +56,6 @@ void CMenuPostProcessing::SaveAndPopMenu()
 	sunshafts.WriteCvar();
 	filmGrain.WriteCvar();
 	screenBlur.WriteCvar();
-	temporalFeedback.WriteCvar();
-	combinePostFX.WriteCvar();
 
 	CMenuFramework::SaveAndPopMenu();
 }
@@ -96,14 +88,6 @@ void CMenuPostProcessing::_Init()
 	screenBlur.szStatusText = L( "Enable the depth-tested screen-space blur effect" );
 	screenBlur.SetCoord( 360, 500 );
 
-	temporalFeedback.szName = L( "Temporal frame feedback" );
-	temporalFeedback.szStatusText = L( "Blend previous frames into the current image" );
-	temporalFeedback.SetCoord( 360, 550 );
-
-	combinePostFX.szName = L( "Combine post-processing passes" );
-	combinePostFX.szStatusText = L( "Use the combined bloom and temporal compositor when supported" );
-	combinePostFX.SetCoord( 360, 600 );
-
 	AddItem( banner );
 	AddButton( L( "Apply" ), nullptr, PC_OK, VoidCb( &CMenuPostProcessing::SaveAndPopMenu ) );
 	AddButton( L( "Cancel" ), nullptr, PC_CANCEL, VoidCb( &CMenuFramework::Hide ) );
@@ -115,8 +99,6 @@ void CMenuPostProcessing::_Init()
 	AddItem( sunshafts );
 	AddItem( filmGrain );
 	AddItem( screenBlur );
-	AddItem( temporalFeedback );
-	AddItem( combinePostFX );
 
 	hdr.LinkCvar( "gl_hdr" );
 	eyeAdaptation.LinkCvar( "r_hdr_adaptation" );
@@ -124,8 +106,6 @@ void CMenuPostProcessing::_Init()
 	sunshafts.LinkCvar( "r_sunshafts" );
 	filmGrain.LinkCvar( "r_film_grain" );
 	screenBlur.LinkCvar( "r_classic_dof" );
-	temporalFeedback.LinkCvar( "r_temporal_feedback" );
-	combinePostFX.LinkCvar( "r_postfx_combine" );
 }
 
 void CMenuPostProcessing::Reload()
