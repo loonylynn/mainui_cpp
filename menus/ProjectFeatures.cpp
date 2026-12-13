@@ -213,7 +213,7 @@ void CMenuProjectFeatures::_Init()
 
 
 	anisotropy.szName = L( "Anisotropic filtering" );
-	anisotropy.szStatusText = L( "Keep textures sharper on floors and other surfaces viewed at an angle" );
+	anisotropy.szStatusText = L( "Sharper textures on angled surfaces" );
 	anisotropy.Setup( &s_AnisotropyModel );
 	anisotropy.SetRect( 360, 320, 300, 32 );
 	anisotropy.SetCharSize( QM_SMALLFONT );
