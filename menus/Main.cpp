@@ -82,14 +82,6 @@ public:
 
 	void Draw() override
 	{
-		// The background map is considered in-game by the engine, but the
-		// menu title must remain visible over that map. Keep hiding it only
-		// when the menu is opened over an actual gameplay world.
-		if( EngFuncs::ClientInGame() &&
-			!EngFuncs::GetCvarFloat( "cl_background" ) &&
-			EngFuncs::GetCvarFloat( "ui_renderworld" ))
-			return;
-
 		if( !g_FontMgr || m_titleFont <= 0 || !gMenu.m_gameinfo.menu_title[0] )
 			return;
 
@@ -396,19 +388,17 @@ void CMenuMain::_Init( void )
 		newGame.SetGrayed( true );
 	}
 
-	if( gMenu.m_gameinfo.menu_title[0] )
+	if( !gMenu.m_gameinfo.menu_title[0] )
 	{
-		// An explicitly configured text title takes precedence over bitmap logos.
-		AddItem( textBanner );
-	}
-	else if( FBitSet( gMenu.m_gameinfo.flags, GFL_ANIMATED_TITLE ))
-	{
-		if( !uiStatic.lowmemory && animatedBanner.TryLoad())
-			AddItem( animatedBanner );
-	}
-	else
-	{
-		AddItem( movieBanner );
+		if( FBitSet( gMenu.m_gameinfo.flags, GFL_ANIMATED_TITLE ))
+		{
+			if( !uiStatic.lowmemory && animatedBanner.TryLoad())
+				AddItem( animatedBanner );
+		}
+		else
+		{
+			AddItem( movieBanner );
+		}
 	}
 
 	dialog.Link( this );
@@ -438,6 +428,10 @@ void CMenuMain::_Init( void )
 	AddItem( quit );
 	AddItem( minimizeBtn );
 	AddItem( quitButton );
+
+	// Draw configured text after the other main-menu items so it stays on top.
+	if( gMenu.m_gameinfo.menu_title[0] )
+		AddItem( textBanner );
 }
 
 /*
