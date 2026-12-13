@@ -82,7 +82,12 @@ public:
 
 	void Draw() override
 	{
-		if( EngFuncs::ClientInGame() && EngFuncs::GetCvarFloat( "ui_renderworld" ))
+		// The background map is considered in-game by the engine, but the
+		// menu title must remain visible over that map. Keep hiding it only
+		// when the menu is opened over an actual gameplay world.
+		if( EngFuncs::ClientInGame() &&
+			!EngFuncs::GetCvarFloat( "cl_background" ) &&
+			EngFuncs::GetCvarFloat( "ui_renderworld" ))
 			return;
 
 		if( !g_FontMgr || m_titleFont <= 0 || !gMenu.m_gameinfo.menu_title[0] )
