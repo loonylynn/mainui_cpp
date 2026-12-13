@@ -162,9 +162,10 @@ void CMenuProjectFeatures::_Init()
 	AddItem( banner );
 	AddButton( L( "Apply" ), nullptr, PC_OK, VoidCb( &CMenuProjectFeatures::SaveAndPopMenu ) );
 	AddButton( L( "Cancel" ), nullptr, PC_CANCEL, VoidCb( &CMenuFramework::Hide ) );
-	AddButton( L( "Post-processing" ),
-		L( "Enable or disable HDR, bloom, sunshafts, film grain and screen-space blur" ),
-		PC_VID_OPT, UI_PostProcessing_Menu, QMF_NOTIFY );
+	// Use a dedicated three-state image instead of reusing the Video Options atlas entry.
+	// The status text is intentionally null so it cannot overlap adjacent menu buttons.
+	AddButton( L( "Post-processing" ), nullptr, "gfx/shell/btn_postprocessing.png",
+		UI_PostProcessing_Menu, QMF_NOTIFY, 'p' );
 
 	// These items must belong to this window before LinkCvar() can invoke
 	// parent-bound callbacks via UpdateCvar().
