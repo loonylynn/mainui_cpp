@@ -26,8 +26,6 @@ private:
 
 	bool m_bGLActive;
 
-	CMenuCheckBox hdr;
-	CMenuCheckBox eyeAdaptation;
 	CMenuCheckBox bloom;
 	CMenuCheckBox sunshafts;
 	CMenuCheckBox filmGrain;
@@ -36,10 +34,6 @@ private:
 
 void CMenuPostProcessing::SetGLControlsActive( bool active )
 {
-	hdr.SetGrayed( !active );
-	hdr.SetInactive( !active );
-	eyeAdaptation.SetGrayed( !active );
-	eyeAdaptation.SetInactive( !active );
 	bloom.SetGrayed( !active );
 	bloom.SetInactive( !active );
 	sunshafts.SetGrayed( !active );
@@ -52,8 +46,6 @@ void CMenuPostProcessing::SetGLControlsActive( bool active )
 
 void CMenuPostProcessing::SaveAndPopMenu()
 {
-	hdr.WriteCvar();
-	eyeAdaptation.WriteCvar();
 	bloom.WriteCvar();
 	sunshafts.WriteCvar();
 	filmGrain.WriteCvar();
@@ -66,44 +58,32 @@ void CMenuPostProcessing::_Init()
 {
 	banner.SetPicture( ART_BANNER );
 
-	hdr.szName = L( "HDR rendering" );
-	hdr.szStatusText = L( "Enable high-dynamic-range rendering and tone mapping" );
-	hdr.SetCoord( 360, 250 );
-
-	eyeAdaptation.szName = L( "Automatic eye adaptation" );
-	eyeAdaptation.szStatusText = L( "Adapt exposure gradually when moving between bright and dark areas" );
-	eyeAdaptation.SetCoord( 360, 300 );
-
 	bloom.szName = L( "Bloom" );
 	bloom.szStatusText = L( "Add a soft glow around bright parts of the image" );
-	bloom.SetCoord( 360, 350 );
+	bloom.SetCoord( 360, 250 );
 
 	sunshafts.szName = L( "Sunshafts" );
 	sunshafts.szStatusText = L( "Render depth-masked sunlight scattering" );
-	sunshafts.SetCoord( 360, 400 );
+	sunshafts.SetCoord( 360, 300 );
 
 	filmGrain.szName = L( "Film grain" );
 	filmGrain.szStatusText = L( "Add subtle animated monochrome film grain" );
-	filmGrain.SetCoord( 360, 450 );
+	filmGrain.SetCoord( 360, 350 );
 
 	screenBlur.szName = L( "Multi-pass accumulation DOF" );
 	screenBlur.szStatusText = L( "Depth-tested framebuffer accumulation using directional image passes for a classic RE4-style depth-of-field effect" );
-	screenBlur.SetCoord( 360, 500 );
+	screenBlur.SetCoord( 360, 400 );
 
 	AddItem( banner );
 	AddButton( L( "Apply" ), nullptr, PC_OK, VoidCb( &CMenuPostProcessing::SaveAndPopMenu ) );
 	AddButton( L( "Cancel" ), nullptr, PC_CANCEL, VoidCb( &CMenuFramework::Hide ) );
 
 	// Add the controls before LinkCvar so their parent-bound callbacks are valid.
-	AddItem( hdr );
-	AddItem( eyeAdaptation );
 	AddItem( bloom );
 	AddItem( sunshafts );
 	AddItem( filmGrain );
 	AddItem( screenBlur );
 
-	hdr.LinkCvar( "gl_hdr" );
-	eyeAdaptation.LinkCvar( "r_hdr_adaptation" );
 	bloom.LinkCvar( "r_bloom" );
 	sunshafts.LinkCvar( "r_sunshafts" );
 	filmGrain.LinkCvar( "r_film_grain" );
