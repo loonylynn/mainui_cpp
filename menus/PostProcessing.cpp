@@ -84,8 +84,8 @@ void CMenuPostProcessing::_Init()
 	filmGrain.szStatusText = L( "Add subtle animated monochrome film grain" );
 	filmGrain.SetCoord( 360, 450 );
 
-	screenBlur.szName = L( "Classic screen-space blur" );
-	screenBlur.szStatusText = L( "Enable the depth-tested screen-space blur effect" );
+	screenBlur.szName = L( "Multi-pass accumulation DOF" );
+	screenBlur.szStatusText = L( "Depth-tested framebuffer accumulation using directional image passes for a classic RE4-style depth-of-field effect" );
 	screenBlur.SetCoord( 360, 500 );
 
 	AddItem( banner );
