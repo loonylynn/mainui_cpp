@@ -238,6 +238,29 @@ void CMenuMain::_Init( void )
 	quit.iFlags |= QMF_NOTIFY;
 	quit.onReleased = VoidCb( &CMenuMain::QuitDialogCb );
 
+	// Render main-menu labels as text so they use the configured prompt colors.
+	CMenuPicButton *mainMenuButtons[] =
+	{
+		&console,
+		&resumeGame,
+		&disconnect,
+		&newGame,
+		&hazardCourse,
+		&configuration,
+		&saveRestore,
+		&multiPlayer,
+		&customGame,
+		&previews,
+		&quit
+	};
+
+	for( CMenuPicButton *button : mainMenuButtons )
+	{
+		button->bForceText = true;
+		button->colorBase = uiPromptTextColor;
+		button->colorFocus = uiPromptFocusColor;
+	}
+
 	quitButton.SetPicture( ART_CLOSEBTN_N, ART_CLOSEBTN_F, ART_CLOSEBTN_D );
 	quitButton.iFlags = QMF_MOUSEONLY;
 	quitButton.eFocusAnimation = QM_HIGHLIGHTIFFOCUS;
@@ -395,14 +418,12 @@ void CMenuMain::VidInit( bool connected )
 	{
 		saveRestore.SetNameAndStatus( L( "Save & Load" ), L( "StringsList_192" ) );
 		saveRestore.SetPicture( PC_SAVE_LOAD_GAME );
-		saveRestore.bForceText = true;
 		saveRestore.colorBase = uiPromptTextColor;
 		saveRestore.colorFocus = uiPromptFocusColor;
 		saveRestore.onReleased = UI_SaveLoad_Menu;
 	}
 	else
 	{
-		saveRestore.bForceText = false;
 		saveRestore.SetNameAndStatus( L( "GameUI_LoadGame" ), L( "StringsList_191" ) );
 		saveRestore.SetPicture( PC_LOAD_GAME );
 		saveRestore.onReleased = UI_LoadGame_Menu;
