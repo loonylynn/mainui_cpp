@@ -56,7 +56,7 @@ public:
 	{
 		SetBits( iFlags, QMF_INACTIVE );
 
-		// Source-style title coordinates are defined on a 640x480 canvas.
+		// Title coordinates are defined on a 640x480 reference canvas.
 		pos.x = gMenu.m_gameinfo.menu_title_x * 1.6f;
 		pos.y = gMenu.m_gameinfo.menu_title_y * 1.6f;
 		CMenuBaseItem::VidInit();
