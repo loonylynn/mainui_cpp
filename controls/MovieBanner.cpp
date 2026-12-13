@@ -67,6 +67,10 @@ void CMenuMovieBanner::VidInit()
 
 void CMenuMovieBanner::Draw()
 {
+	// The native FreeVGUI title replaces both bitmap and movie title art.
+	if( EngFuncs::GetCvarFloat( "ui_vgui_title" ) != 0.0f )
+		return;
+
 	if( FBitSet( ui_background_stretch->flags, FCVAR_CHANGED ) )
 	{
 		ClearBits( ui_background_stretch->flags, FCVAR_CHANGED );

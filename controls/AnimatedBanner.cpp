@@ -168,6 +168,10 @@ void CMenuAnimatedBanner::RandomizeBlip()
 
 void CMenuAnimatedBanner::Draw()
 {
+	// The native FreeVGUI title replaces both bitmap and movie title art.
+	if( EngFuncs::GetCvarFloat( "ui_vgui_title" ) != 0.0f )
+		return;
+
 	if( EngFuncs::ClientInGame() && EngFuncs::GetCvarFloat( "ui_renderworld" ) != 0.0f )
 		return;
 
@@ -214,6 +218,9 @@ void CMenuAnimatedBanner::Draw()
 
 void CMenuAnimatedBanner::Think()
 {
+	if( EngFuncs::GetCvarFloat( "ui_vgui_title" ) != 0.0f )
+		return;
+
 	// m_fLogoImageX = uiStatic.cursorX;
 	// return;
 
