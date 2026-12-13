@@ -10,6 +10,8 @@
 #include "SpinControl.h"
 #include "StringArrayModel.h"
 
+void UI_PostProcessing_Menu( void );
+
 #define ART_BANNER "gfx/shell/head_vidoptions"
 
 static const char *s_MSAAModeNames[] =
@@ -160,6 +162,9 @@ void CMenuProjectFeatures::_Init()
 	AddItem( banner );
 	AddButton( L( "Apply" ), nullptr, PC_OK, VoidCb( &CMenuProjectFeatures::SaveAndPopMenu ) );
 	AddButton( L( "Cancel" ), nullptr, PC_CANCEL, VoidCb( &CMenuFramework::Hide ) );
+	AddButton( L( "Post-processing" ),
+		L( "Enable or disable HDR, bloom, sunshafts, film grain and other screen effects" ),
+		PC_VID_OPT, UI_PostProcessing_Menu, QMF_NOTIFY );
 
 	// These items must belong to this window before LinkCvar() can invoke
 	// parent-bound callbacks via UpdateCvar().
