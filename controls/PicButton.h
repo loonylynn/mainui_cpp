@@ -41,6 +41,7 @@ public:
 
 	void SetPicture( EDefaultBtns ID );
 	void SetPicture( const char *filename, int hotkey = 0 );
+	void SetHotkey( int key ) { hotkey = key; }
 
 	bool bEnableTransitions;
 	bool bPulse;
