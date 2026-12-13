@@ -45,6 +45,7 @@ public:
 
 	bool bEnableTransitions;
 	bool bPulse;
+	bool bForceText;
 private:
 	bool bRollOver;
 

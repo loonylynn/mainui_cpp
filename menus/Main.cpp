@@ -393,12 +393,16 @@ void CMenuMain::VidInit( bool connected )
 
 	if( connected && single )
 	{
-		saveRestore.SetNameAndStatus( L( "Save\\Load Game" ), L( "StringsList_192" ) );
+		saveRestore.SetNameAndStatus( L( "Save & Load" ), L( "StringsList_192" ) );
 		saveRestore.SetPicture( PC_SAVE_LOAD_GAME );
+		saveRestore.bForceText = true;
+		saveRestore.colorBase = uiPromptTextColor;
+		saveRestore.colorFocus = uiPromptFocusColor;
 		saveRestore.onReleased = UI_SaveLoad_Menu;
 	}
 	else
 	{
+		saveRestore.bForceText = false;
 		saveRestore.SetNameAndStatus( L( "GameUI_LoadGame" ), L( "StringsList_191" ) );
 		saveRestore.SetPicture( PC_LOAD_GAME );
 		saveRestore.onReleased = UI_LoadGame_Menu;

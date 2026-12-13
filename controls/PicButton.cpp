@@ -110,6 +110,7 @@ CMenuPicButton::CMenuPicButton() : BaseClass()
 	eTextAlignment = QM_LEFT;
 
 	hPic = 0;
+	bForceText = false;
 	hotkey = 0;
 	button_id = -1;
 	iOldState = BUTTON_NOFOCUS;
@@ -256,7 +257,7 @@ void CMenuPicButton::Draw( )
 
 	int a = (512 - (uiStatic.realTime - m_iLastFocusTime)) >> 1;
 
-	if( hPic && !uiStatic.renderPicbuttonText )
+	if( hPic && !uiStatic.renderPicbuttonText && !bForceText )
 	{
 		int r, g, b;
 
