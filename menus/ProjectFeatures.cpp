@@ -162,10 +162,12 @@ void CMenuProjectFeatures::_Init()
 	AddItem( banner );
 	AddButton( L( "Apply" ), nullptr, PC_OK, VoidCb( &CMenuProjectFeatures::SaveAndPopMenu ) );
 	AddButton( L( "Cancel" ), nullptr, PC_CANCEL, VoidCb( &CMenuFramework::Hide ) );
-	// Use a dedicated three-state image instead of reusing the Video Options atlas entry.
-	// The status text is intentionally null so it cannot overlap adjacent menu buttons.
-	AddButton( L( "Post-processing" ), nullptr, "gfx/shell/btn_postprocessing.png",
-		UI_PostProcessing_Menu, QMF_NOTIFY, 'p' );
+	// Dynamic-text mode renders this label from szName instead of the button atlas.
+	// Keep the status text null so it cannot overlap adjacent menu buttons.
+	CMenuPicButton *postProcessing = AddButton( L( "Post-processing" ), nullptr,
+		PC_VID_OPT, UI_PostProcessing_Menu, QMF_NOTIFY );
+	if( postProcessing )
+		postProcessing->SetHotkey( 'p' );
 
 	// These items must belong to this window before LinkCvar() can invoke
 	// parent-bound callbacks via UpdateCvar().
