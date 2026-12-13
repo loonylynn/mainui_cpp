@@ -30,6 +30,7 @@ Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
 #include "gameinfo.h"
 #include "AnimatedBanner.h"
 #include "MovieBanner.h"
+#include "FontManager.h"
 
 #define ART_MINIMIZE_N	"gfx/shell/min_n"
 #define ART_MINIMIZE_F	"gfx/shell/min_f"
@@ -37,6 +38,96 @@ Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
 #define ART_CLOSEBTN_N	"gfx/shell/cls_n"
 #define ART_CLOSEBTN_F	"gfx/shell/cls_f"
 #define ART_CLOSEBTN_D	"gfx/shell/cls_d"
+
+
+// Main-menu title rendered with the UI font system.
+// Coordinates and size use a 640x480 reference layout.
+class CMenuTextBanner : public CMenuBaseItem
+{
+public:
+	CMenuTextBanner()
+	{
+		m_titleFont = -1;
+		m_blurFont = -1;
+		m_titleHeight = 0;
+	}
+
+	void VidInit() override
+	{
+		SetBits( iFlags, QMF_INACTIVE );
+
+		// Title coordinates are defined on a 640x480 reference canvas.
+		pos.x = gMenu.m_gameinfo.menu_title_x * 1.6f;
+		pos.y = gMenu.m_gameinfo.menu_title_y * 1.6f;
+		CMenuBaseItem::VidInit();
+
+		m_titleHeight = Q_max( 1, (int)( gMenu.m_gameinfo.menu_title_size * 1.6f * uiStatic.scaleY + 0.5f ));
+		m_titleFont = CFontBuilder( "Trebuchet MS", m_titleHeight, 700 ).Create();
+		if( m_titleFont <= 0 )
+			m_titleFont = uiStatic.hBoldFont;
+
+		m_blurFont = -1;
+		if( !uiStatic.lowmemory && gMenu.m_gameinfo.menu_title_blur > 0 )
+		{
+			int blur = Q_max( 1, (int)( gMenu.m_gameinfo.menu_title_blur * uiStatic.scaleY + 0.5f ));
+			m_blurFont = CFontBuilder( "Trebuchet MS", m_titleHeight, 700 )
+				.SetBlurParams( blur, 1.15f )
+				.Create();
+		}
+
+		m_title2Pos = m_scPos;
+		m_title2Pos.x += (int)(( gMenu.m_gameinfo.menu_title2_x - gMenu.m_gameinfo.menu_title_x ) * 1.6f * uiStatic.scaleX);
+		m_title2Pos.y += (int)(( gMenu.m_gameinfo.menu_title2_y - gMenu.m_gameinfo.menu_title_y ) * 1.6f * uiStatic.scaleY);
+	}
+
+	void Draw() override
+	{
+		if( EngFuncs::ClientInGame() && EngFuncs::GetCvarFloat( "ui_renderworld" ))
+			return;
+
+		if( !g_FontMgr || m_titleFont <= 0 || !gMenu.m_gameinfo.menu_title[0] )
+			return;
+
+		DrawTitleLine( gMenu.m_gameinfo.menu_title, UI_MenuTitleColor( gMenu.m_gameinfo.menu_title_color ), m_scPos );
+
+		if( gMenu.m_gameinfo.menu_title2[0] )
+			DrawTitleLine( gMenu.m_gameinfo.menu_title2, UI_MenuTitleColor( gMenu.m_gameinfo.menu_title2_color ), m_title2Pos );
+	}
+
+private:
+	static unsigned int UI_MenuTitleColor( const char *value )
+	{
+		if( !value || value[0] != '#' || strlen( value ) != 7 )
+			return 0xFFFFFFFF;
+
+		char *end = NULL;
+		unsigned long rgb = strtoul( value + 1, &end, 16 );
+		if( !end || *end || end != value + 7 )
+			return 0xFFFFFFFF;
+
+		return PackRGBA( (rgb >> 16) & 0xFF, (rgb >> 8) & 0xFF, rgb & 0xFF, 255 );
+	}
+
+	void DrawTitleLine( const char *text, unsigned int color, Point point )
+	{
+		const int charHeight = g_FontMgr->GetFontTall( m_titleFont );
+		const int width = Q_max( 1, ScreenWidth - point.x - 12 );
+
+		// A faint blurred underlay gives the title its soft edge without
+		// sacrificing the crisp readability of the foreground lettering.
+		if( m_blurFont > 0 )
+			UI_DrawString( m_blurFont, point.x, point.y, width, charHeight,
+				text, PackAlpha( color, 80 ), charHeight, QM_LEFT | QM_TOP, ETF_NO_WRAP );
+
+		UI_DrawString( m_titleFont, point.x, point.y, width, charHeight,
+			text, color, charHeight, QM_LEFT | QM_TOP, ETF_NO_WRAP );
+	}
+
+	HFont m_titleFont;
+	HFont m_blurFont;
+	int m_titleHeight;
+	Point m_title2Pos;
+};
 
 class CMenuMain: public CMenuFramework
 {
@@ -61,6 +152,7 @@ private:
 
 	CMenuAnimatedBanner animatedBanner;
 	CMenuMovieBanner movieBanner;
+	CMenuTextBanner textBanner;
 
 	CMenuPicButton	console;
 	CMenuPicButton	resumeGame;
@@ -299,7 +391,12 @@ void CMenuMain::_Init( void )
 		newGame.SetGrayed( true );
 	}
 
-	if( FBitSet( gMenu.m_gameinfo.flags, GFL_ANIMATED_TITLE ))
+	if( gMenu.m_gameinfo.menu_title[0] )
+	{
+		// An explicitly configured text title takes precedence over bitmap logos.
+		AddItem( textBanner );
+	}
+	else if( FBitSet( gMenu.m_gameinfo.flags, GFL_ANIMATED_TITLE ))
 	{
 		if( !uiStatic.lowmemory && animatedBanner.TryLoad())
 			AddItem( animatedBanner );
