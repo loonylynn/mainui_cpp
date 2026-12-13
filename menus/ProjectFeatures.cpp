@@ -163,7 +163,7 @@ void CMenuProjectFeatures::_Init()
 	AddButton( L( "Apply" ), nullptr, PC_OK, VoidCb( &CMenuProjectFeatures::SaveAndPopMenu ) );
 	AddButton( L( "Cancel" ), nullptr, PC_CANCEL, VoidCb( &CMenuFramework::Hide ) );
 	AddButton( L( "Post-processing" ),
-		L( "Enable or disable HDR, bloom, sunshafts, film grain and other screen effects" ),
+		L( "Enable or disable HDR, bloom, sunshafts, film grain and screen-space blur" ),
 		PC_VID_OPT, UI_PostProcessing_Menu, QMF_NOTIFY );
 
 	// These items must belong to this window before LinkCvar() can invoke
