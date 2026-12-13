@@ -1,6 +1,8 @@
 /*
  * Post-processing options for the Xash3D / Half-Life custom build.
  * Exposes the renderer's screen-space effects without requiring console commands.
+ * r_temporal_feedback is gameplay-driven injury/bleeding presentation, while
+ * r_postfx_combine selects an internal renderer path; neither is a visual menu option.
  */
 
 #include "Framework.h"
