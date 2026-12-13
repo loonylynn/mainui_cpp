@@ -39,6 +39,9 @@ static const char *s_AnisotropyNames[] =
 class CMenuAnisotropyModel : public CMenuBaseArrayModel
 {
 public:
+	// The list is derived from the current renderer limit, so no cached data needs updating.
+	void Update() override { }
+
 	int GetRows() const override
 	{
 		const float maximum = EngFuncs::GetCvarFloat( "gl_max_anisotropy" );
